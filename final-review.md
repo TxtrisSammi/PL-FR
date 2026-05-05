@@ -15,27 +15,27 @@
 
 ```mermaid
 graph TD
-    %% Main nodes
-    M["Memory (stores both instructions and data)"]
-    IO["Input and output devices"]
+  %% Main nodes
+  M["Memory (stores both instructions and data)"]
+  IO["Input and output devices"]
 
-    %% CPU Section with correct internal alignment (CU on right, ALU on left)
-    subgraph CPU ["Central processing unit"]
-        %% Group them Left-to-Right to make it wide
-        direction LR
-        CU["Control unit"]
-        ALU["Arithmetic and logic unit"]
-    end
+  %% CPU Section with correct internal alignment (CU on right, ALU on left)
+  subgraph CPU ["Central processing unit"]
+    %% Group them Left-to-Right to make it wide
+    direction LR
+    CU["Control unit"]
+    ALU["Arithmetic and logic unit"]
+  end
 
-    %% External connections (Defining the "Fetch-Execute" cycle path)
-    M -- "Instructions and data" --> CPU
-    CPU -- "Results of operations" --> M
-    
-    %% Internal CPU logic
-    CU --> ALU
+  %% External connections (Defining the "Fetch-Execute" cycle path)
+  M -- "Instructions and data" --> CPU
+  CPU -- "Results of operations" --> M
+  
+  %% Internal CPU logic
+  CU --> ALU
 
-    %% I/O bidirectional connection
-    CPU <--> IO
+  %% I/O bidirectional connection
+  CPU <--> IO
 ```
 
 ## Language Categories
